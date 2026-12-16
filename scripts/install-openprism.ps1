@@ -6,8 +6,9 @@ param([string]$PackageDirectory = $PSScriptRoot,
 $ErrorActionPreference = 'Stop'
 $package = [IO.Path]::GetFullPath($PackageDirectory).TrimEnd('\')
 $install = [IO.Path]::GetFullPath($InstallDirectory).TrimEnd('\')
-$data = Join-Path $env:LOCALAPPDATA 'OpenPrism'
-foreach ($profile in @($data, (Join-Path $env:LOCALAPPDATA 'WGTun'))) {
+$data = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'OpenPrism'))
+$legacyData = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA 'WGTun'))
+foreach ($profile in @($data, $legacyData)) {
     if ($install.Equals($profile, [StringComparison]::OrdinalIgnoreCase) -or
         $profile.StartsWith($install + '\', [StringComparison]::OrdinalIgnoreCase) -or
         $install.StartsWith($profile + '\', [StringComparison]::OrdinalIgnoreCase)) {
