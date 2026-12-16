@@ -241,3 +241,20 @@ Experimental IPv4 mode. Selected traffic uses a separate relay and Zapret filter
 Selected IPv6 traffic is not supported. Install or repair the service before first use.	IPv6 для выбранного трафика не поддерживается. Перед первым запуском установите или восстановите службу.	不支持所选 IPv6 流量。首次使用前请安装或修复服务。
 Install or repair the service from Services for Zapret support. The installed service is outdated or Zapret files are missing.	Для поддержки Zapret установите или восстановите службу в разделе «Службы». Установленная служба устарела или файлы Zapret отсутствуют.	请在“服务”页面安装或修复服务以支持 Zapret。已安装的服务版本过旧或缺少 Zapret 文件。
 Update service	Обновите службу	更新服务
+Overview	Обзор	概览
+Choose how to connect and get started with one click.	Выберите способ подключения и начните одним нажатием.	选择连接方式，一键开始。
+●  Connected	●  Подключено	●  已连接
+●  Disconnected	●  Отключено	●  未连接
+Connection is active.	Подключение активно.	连接已启用。
+Connect when you are ready.	Подключитесь, когда будете готовы.	准备好后即可连接。
+Route traffic through your selected profile.	Направляйте трафик через выбранный профиль.	通过所选配置文件路由流量。
+Connection method	Способ подключения	连接方式
+Want to change the configuration?	Хотите изменить конфигурацию?	要更改配置吗？
+Edit profiles →	Изменить профили →	编辑配置文件 →
+Choose connection rules for your apps.	Выберите правила подключения для приложений.	为应用选择连接规则。
+Disconnect to change rules, the connection method, or the profile.	Отключитесь, чтобы изменить правила, способ подключения или профиль.	断开连接后可更改规则、连接方式或配置文件。
+New version available	Доступна новая версия	有新版本可用
+An update is available.	Доступно обновление.	有可用更新。
+You are up to date.	Установлена актуальная версия.	已是最新版本。
+No published release is available.	Опубликованные версии не найдены.	找不到已发布的版本。
+Could not check for updates.	Не удалось проверить обновления.	无法检查更新。

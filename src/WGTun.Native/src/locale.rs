@@ -105,6 +105,23 @@ pub fn apply_fonts(ctx: &eframe::egui::Context) {
 }
 fn english(text: &str) -> &str {
     match text {
+        "Genel bakış" => "Overview",
+        "Nasıl bağlanacağını seç ve tek dokunuşla başla." => "Choose how to connect and get started with one click.",
+        "●  Bağlı" => "●  Connected",
+        "●  Bağlı değil" => "●  Disconnected",
+        "Bağlantı etkin." => "Connection is active.",
+        "Hazır olduğunda bağlan." => "Connect when you are ready.",
+        "Seçtiğin profil ile trafiğini yönlendir." => "Route traffic through your selected profile.",
+        "Bağlantı yöntemi" => "Connection method",
+        "Yapılandırmayı değiştirmek mi istiyorsun?" => "Want to change the configuration?",
+        "Profilleri düzenle →" => "Edit profiles →",
+        "Uygulamalar için bağlantı kurallarını seç." => "Choose connection rules for your apps.",
+        "Kuralları, bağlantı yöntemini veya profili değiştirmek için bağlantıyı kes." => "Disconnect to change rules, the connection method, or the profile.",
+        "Yeni sürüm mevcut" => "New version available",
+        "Yeni sürüm mevcut." => "An update is available.",
+        "Güncel sürümü kullanıyorsunuz." => "You are up to date.",
+        "Yayımlanmış sürüm bulunamadı." => "No published release is available.",
+        "Güncellemeler kontrol edilemedi." => "Could not check for updates.",
         "İmzalı güncelleme paketi uygula" => "Apply signed update package",
         "Uygulama yakalama" => "Application capture",
         "WGTun hizmeti, sing-box ve uygulama yakalama bileşeni gereklidir; tüm hizmetleri kaldır işlemiyle kaldırılır." => "WGTun service, sing-box and application capture are required; remove all services removes them together.",

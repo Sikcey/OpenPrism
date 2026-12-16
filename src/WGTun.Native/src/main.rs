@@ -124,6 +124,8 @@ struct App {
     rule: Option<Value>,
     rule_index: Option<usize>,
     log_view: log_view::LogView,
+    update_bridge: Bridge,
+    update_pending: bool,
     update_snapshot: Value,
     validating: bool,
     rule_error: String,
@@ -225,6 +227,8 @@ impl App {
             rule: None,
             rule_index: None,
             log_view: Default::default(),
+            update_bridge: Bridge::new(ctx.clone()),
+            update_pending: false,
             update_snapshot: Value::Null,
             validating: false,
             rule_error: String::new(),
@@ -298,6 +302,7 @@ impl App {
                 .unwrap_or("tr"),
         );
         locale::apply_fonts(&result.ui_context);
+        result.check_updates();
         result
     }
     fn notify_failure(&mut self, action: &str) {
@@ -335,6 +340,11 @@ impl App {
             self.pending += 1;
         } else {
             self.notice = "Hizmet işlemi başlatılamadı".into();
+        }
+    }
+    fn check_updates(&mut self) {
+        if !self.offline && !self.update_pending {
+            self.update_pending = self.update_bridge.call("check-updates", vec![], None);
         }
     }
     fn save(&mut self) {
@@ -479,9 +489,6 @@ impl App {
                         "presets" => {
                             self.dpi_presets = v.as_array().cloned().unwrap_or_default();
                         }
-                        "check-updates" => {
-                            self.update_snapshot = v;
-                        }
                         "validate-rule" => {
                             self.validating = false;
                             self.rule_error = if b(&v, "success") {
@@ -605,9 +612,9 @@ impl App {
                             ui.add_space(13.);
                             ui.label(
                                 RichText::new(locale::tr(if self.connected {
-                                    "\u{25cf}  Ba\u{011f}l\u{0131}"
+                                    "●  Bağlı"
                                 } else {
-                                    "\u{25cf}  Ba\u{011f}l\u{0131} de\u{011f}il"
+                                    "●  Bağlı değil"
                                 }))
                                 .size(13.)
                                 .color(SUB),
@@ -914,7 +921,7 @@ impl App {
     fn routing_lock_notice(&self, ui: &mut egui::Ui) {
         if self.connected {
             ui.add_space(8.);
-            small(ui, "Motor \u{00e7}al\u{0131}\u{015f}\u{0131}rken kural, metot ve profil de\u{011f}i\u{015f}tirilemez. \u{00d6}nce ba\u{011f}lant\u{0131}y\u{0131} kes.");
+            small(ui, "Kuralları, bağlantı yöntemini veya profili değiştirmek için bağlantıyı kes.");
         }
     }
     fn settings_page(&mut self, ui: &mut egui::Ui) {
@@ -975,8 +982,8 @@ impl App {
                 );
             }
         }
-        if settings_view::about(ui, &self.update_snapshot, self.pending != 0) {
-            self.call("check-updates", vec![], None);
+        if settings_view::about(ui, &self.update_snapshot, self.offline || self.update_pending) {
+            self.check_updates();
         }
     }
     fn services(&mut self, ui: &mut egui::Ui) {
@@ -1173,6 +1180,16 @@ impl App {
 impl App {
     fn draw(&mut self, ctx: &egui::Context) {
         self.replies();
+        if let Ok(reply) = self.update_bridge.rx.try_recv() {
+            self.update_pending = false;
+            match reply.result {
+                Ok(result) => self.update_snapshot = result,
+                Err(error) => {
+                    Self::log_line(&mut self.local_logs, &error);
+                    self.update_snapshot = json!({"message": "Güncellemeler kontrol edilemedi."});
+                }
+            }
+        }
         loop {
             let action = self.tray.as_ref().and_then(|tray| tray.action());
             match action {
@@ -1274,6 +1291,24 @@ impl App {
                     .inner_margin(egui::Margin { left: 63, right: 33, top: 68, bottom: 24 }),
             )
             .show(ctx, |ui| {
+                if let Some(url) = settings_view::update_release_url(&self.update_snapshot) {
+                    egui::Frame::new()
+                        .fill(Color32::from_rgb(57, 44, 26))
+                        .corner_radius(8)
+                        .inner_margin(10)
+                        .show(ui, |ui| {
+                            ui.set_min_width(ui.available_width());
+                            ui.hyperlink_to(
+                                RichText::new(format!(
+                                    "{} {} ↗",
+                                    locale::tr("Yeni sürüm mevcut"),
+                                    s(&self.update_snapshot, "latestVersion")
+                                )).color(Color32::from_rgb(255, 213, 139)).strong(),
+                                url,
+                            );
+                        });
+                    ui.add_space(12.);
+                }
                 if self.service_fault {
                     egui::Frame::new().fill(Color32::from_rgb(90, 32, 37)).inner_margin(10).show(ui, |ui| {
                         ui.set_min_width(ui.available_width());

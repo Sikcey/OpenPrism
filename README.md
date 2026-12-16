@@ -6,6 +6,8 @@ Windows split tunneling anti-DPI routing utility with an embedded sing-box engin
 
 [Build.md](Build.md) (English)
 
+![OpenPrism connection screen](docs/images/main-menu.png)
+
 ## Acknowledgments
 
 Thanks for the code: [sing-box](https://github.com/SagerNet/sing-box), [sing-tun](https://github.com/SagerNet/sing-tun), [Zapret](https://github.com/bol-van/zapret), [WinDivert](https://github.com/basil00/WinDivert), [ByeDPI](https://github.com/hufrea/byedpi), [GoodCheckGoGo](https://github.com/Storik4pro/GoodCheckGoGo).

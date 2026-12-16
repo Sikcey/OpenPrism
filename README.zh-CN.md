@@ -6,6 +6,8 @@
 
 [Build.md](Build.md) (English)
 
+![OpenPrism 连接界面](docs/images/main-menu.png)
+
 ## 致谢
 
 感谢以下项目提供的代码： [sing-box](https://github.com/SagerNet/sing-box), [sing-tun](https://github.com/SagerNet/sing-tun), [Zapret](https://github.com/bol-van/zapret), [WinDivert](https://github.com/basil00/WinDivert), [ByeDPI](https://github.com/hufrea/byedpi), [GoodCheckGoGo](https://github.com/Storik4pro/GoodCheckGoGo).
