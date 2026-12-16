@@ -2,7 +2,7 @@
 param([string]$InstallDirectory = (Join-Path $env:LOCALAPPDATA 'Programs/OpenPrism'), [switch]$Fixture, [switch]$Interactive)
 $ErrorActionPreference = 'Stop'
 $install = [IO.Path]::GetFullPath($InstallDirectory).TrimEnd('\')
-if ($Fixture -and -not $install.StartsWith((Join-Path $env:TEMP 'OpenPrism-Fixture-'), [StringComparison]::OrdinalIgnoreCase)) { throw 'Fixture escaped temporary directory.' }
+if ($Fixture -and -not $install.StartsWith([IO.Path]::GetFullPath((Join-Path $env:TEMP 'OpenPrism-Fixture-')), [StringComparison]::OrdinalIgnoreCase)) { throw 'Fixture escaped temporary directory.' }
 for ($parent = $install; $parent; $parent = Split-Path -Parent $parent) { if ((Get-Item -LiteralPath $parent -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Linked install path.' } }
 $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenPrism'
 if (-not $Fixture -and (Get-ItemProperty -LiteralPath $key).InstallLocation -ne $install) { throw 'Installation registration mismatch.' }

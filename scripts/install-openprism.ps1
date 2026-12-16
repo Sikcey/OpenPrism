@@ -22,7 +22,7 @@ function Assert-NoLinks([string]$path) {
 }
 Assert-NoLinks $package
 Assert-NoLinks $install
-if ($Fixture -and -not $install.StartsWith((Join-Path $env:TEMP 'OpenPrism-Fixture-'), [StringComparison]::OrdinalIgnoreCase)) { throw 'Fixtures must remain in temporary fixture directories.' }
+if ($Fixture -and -not $install.StartsWith([IO.Path]::GetFullPath((Join-Path $env:TEMP 'OpenPrism-Fixture-')), [StringComparison]::OrdinalIgnoreCase)) { throw 'Fixtures must remain in temporary fixture directories.' }
 if ($package -eq $install -or $package.StartsWith($install + '\', [StringComparison]::OrdinalIgnoreCase) -or $install.StartsWith($package + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Package and installation must be separate.' }
 $manifestPath = Join-Path $package 'package-manifest.json'
 $manifestBytes = [IO.File]::ReadAllBytes($manifestPath)
