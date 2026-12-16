@@ -12,7 +12,7 @@ Inspect JSON for startup error, exit code, cleanup, bounds, idle CPU, working se
 
 ## Visual and interaction acceptance
 
-- Compare each screen against `mockups/wgtun.html`, applying the explicit requirements below where the prototype disagrees. At 100% DPI the initial window is compact, approximately 760 × 700, with a 140–162 px sidebar; confirm the minimum window keeps controls usable without clipping.
+- Compare each screen against `mockups/openprism.html`, applying the explicit requirements below where the prototype disagrees. At 100% DPI the initial window is compact, approximately 760 × 700, with a 140–162 px sidebar; confirm the minimum window keeps controls usable without clipping.
 - Dark palette: background `#131619`, panels `#1b1f23`, text `#edf2f4`, secondary text `#a0abb2`, borders `#30373c`, accent `#20af92` and soft teal `#173b34`. Check subtle borders, rounded panels, spacing and readable Segoe UI typography.
 - Connection has the centered power hero, status and active profile, traffic scope controls and compact two-column application cards. Verify selected, disabled, focus, hover and disconnected states without initiating a connection in smoke mode.
 - Profiles is an accordion in the sidebar, with its children accessible and the active item clear; verify expand/collapse, profile options and their contextual controls.

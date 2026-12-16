@@ -20,18 +20,18 @@ jobs:
       - name: Backend checks
         shell: pwsh
         run: |
-          dotnet run --project tests/WGTun.Checks
+          dotnet run --project tests/OpenPrism.Checks
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          dotnet run --project tests/WGTun.CaptureBoundary
+          dotnet run --project tests/OpenPrism.CaptureBoundary
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          dotnet run --project src/WGTun.Core/Tests/WGTun.DependencyChecks.csproj
+          dotnet run --project src/OpenPrism.Core/Tests/OpenPrism.DependencyChecks.csproj
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          dotnet run --project src/WGTun.Service -- verify-configs artifacts/config-checks
+          dotnet run --project src/OpenPrism.Service -- verify-configs artifacts/config-checks
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Native UI and installer fixtures
         shell: pwsh
         run: |
-          cargo test --locked --manifest-path src/WGTun.Native/Cargo.toml
+          cargo test --locked --manifest-path src/OpenPrism.Native/Cargo.toml
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python scripts/test-installation.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

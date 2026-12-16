@@ -28,6 +28,6 @@ claim is made. Unknown ownership/unsupported packets are direct, not blocked.
 This is an unsigned development build, not a certified privacy boundary.
 
 Run scripts/test-steering.cmd for the current production-engine local test.
-Build from source with scripts/prepare-update.ps1. UI, service and WGTun.Tun.exe
+Build from source with scripts/build-native.ps1. UI, service and OpenPrism.Tun.exe
 must come from the same build; the service checks the packet engine's baked-in
 SHA-256 identity. Never mix the old UI/backend with the new packet engine.

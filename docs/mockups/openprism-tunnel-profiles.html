@@ -1,0 +1,215 @@
+<div id="prism-tunnels" lang="tr">
+  <style>
+    #prism-tunnels{--ink:#eeeef3;--dim:#a9a9b7;--base:#14151a;--panel:#1c1d24;--edge:#343640;--cyan:#9bd8d5;color:var(--ink);color-scheme:dark;font:14px "Segoe UI",sans-serif;background:var(--base);border-radius:12px;overflow:hidden}
+    #prism-tunnels *{box-sizing:border-box}
+    #prism-tunnels [hidden]{display:none!important}
+    #prism-tunnels header,#prism-tunnels nav,#prism-tunnels .tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    #prism-tunnels header{padding:13px 18px;border-bottom:1px solid var(--edge);justify-content:space-between}
+    #prism-tunnels header strong{color:var(--cyan)}
+    #prism-tunnels nav{padding:10px 18px;border-bottom:1px solid var(--edge)}
+    #prism-tunnels .workspace{display:grid;grid-template-columns:155px minmax(0,1fr)}
+    #prism-tunnels nav{align-content:start;align-items:stretch;flex-direction:column;border-right:1px solid var(--edge);border-bottom:0;padding:12px}
+    #prism-tunnels nav button{text-align:left}
+    @media(max-width:520px){#prism-tunnels .workspace{grid-template-columns:1fr}#prism-tunnels nav{flex-direction:row;border-right:0;border-bottom:1px solid var(--edge)}}
+    #prism-tunnels main{padding:20px 18px}
+    #prism-tunnels h2,#prism-tunnels h3,#prism-tunnels p{margin:0}
+    #prism-tunnels p,#prism-tunnels small{color:var(--dim)}
+    #prism-tunnels .tabs{margin:14px 0 10px}
+    #prism-tunnels .panel{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:15px;display:grid;gap:12px}
+    #prism-tunnels .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    #prism-tunnels label{display:grid;gap:5px;min-width:0}
+    #prism-tunnels button,#prism-tunnels select,#prism-tunnels input{font:inherit;color:inherit;background:var(--base);border:1px solid var(--edge);border-radius:7px;padding:7px 9px}
+    #prism-tunnels input,#prism-tunnels select{width:100%;min-width:0}
+    #prism-tunnels button[aria-pressed=true],#prism-tunnels .accent{color:var(--cyan);border-color:var(--cyan)}
+    #prism-tunnels summary{color:var(--cyan);font-weight:600}
+    #prism-tunnels details .pair,#prism-tunnels details small{margin-top:9px}
+    #prism-tunnels code{overflow-wrap:anywhere}
+    #prism-tunnels .route{padding-top:11px;border-top:1px solid var(--edge);display:grid;gap:4px}
+    #prism-tunnels{--ink:#f3f1eb;--dim:#92949f;--base:#0a0b0d;--panel:#101115;--edge:#282a32;--cyan:#89e6e6;--prism:linear-gradient(130deg,#78e6e6,#b098eb 42%,#efa9cd 66%,#f7ca82);--selection:linear-gradient(100deg,#193335,#292337 43%,#382e1c);border-radius:0}
+    #prism-tunnels .workspace{grid-template-columns:21% minmax(0,1fr);min-height:535px}
+    #prism-tunnels nav{padding:30px 12px;gap:4px}
+    #prism-tunnels nav button{border:1px solid transparent;background:transparent;color:var(--dim);padding:10px 8px}
+    #prism-tunnels nav button[aria-pressed=true]{background:var(--selection);color:var(--ink);border-left-color:var(--cyan)}
+    #prism-tunnels .brand{display:flex;align-items:center;gap:6px;margin:0 0 24px;font-size:17px;font-weight:700;background:var(--prism);background-clip:text;color:transparent}
+    #prism-tunnels .brand img{width:20px;height:20px}
+    #prism-tunnels main{padding:40px 4% 28px 7%}
+    #prism-tunnels h2{font-size:clamp(22px,3.1vw,32px);margin:5px 0 4px}
+    #prism-tunnels .eyebrow{font-size:11px;text-transform:uppercase}
+    #prism-tunnels .tabs{border-bottom:1px solid var(--edge);padding:0 0 8px;margin:20px 0;gap:2px}
+    #prism-tunnels .tabs button{border:0;border-radius:0;background:transparent;color:var(--dim);border-bottom:2px solid transparent}
+    #prism-tunnels .tabs button[aria-pressed=true]{color:var(--ink);border-image:var(--prism) 1}
+    #prism-tunnels .panel{background:transparent;border:0;padding:0;margin-top:17px}
+    #prism-tunnels select,#prism-tunnels input{background:var(--panel)}
+    #prism-tunnels label{color:var(--dim)}
+    #prism-tunnels .connection-picker select{background:#173b34;color:var(--ink)}
+    #prism-tunnels .hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:24px;margin:18px 0;background:var(--panel);border:1px solid var(--edge);border-radius:12px;min-height:160px}
+    #prism-tunnels .hero h3{font-size:20px;margin:10px 0}
+    #prism-tunnels .power{display:grid;place-items:center;flex:none;width:70px;height:70px;border-radius:50%;background:var(--prism);color:#0a0b0d;font-size:32px;box-shadow:0 0 0 6px #262131,0 0 20px 8px #202035}
+    #prism-tunnels .scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#17181e;border:1px solid var(--edge);padding:4px;border-radius:8px}
+    #prism-tunnels .scope span{text-align:center;padding:6px 2px;color:var(--dim)}
+    #prism-tunnels .scope span:nth-child(2){background:var(--selection);color:var(--ink);border-radius:5px}
+    #prism-tunnels .rule-card{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px}
+    #prism-tunnels fieldset{border:0;padding:0;margin:10px 0;min-width:0}
+    #prism-tunnels fieldset label{display:flex;align-items:center;overflow-wrap:anywhere;gap:6px}
+    #prism-tunnels input[type=checkbox]{width:auto;accent-color:var(--cyan)}
+    #prism-tunnels .controls,#prism-tunnels .groups{display:grid;gap:10px;margin:9px 0}
+    #prism-tunnels details{border-top:1px solid var(--edge);padding-top:9px;margin-top:9px}
+    #prism-tunnels summary{color:var(--ink);font-weight:400}
+    #prism-tunnels output{display:block;background:var(--panel);padding:10px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:monospace}
+    @media(max-width:520px){#prism-tunnels .workspace{grid-template-columns:1fr}#prism-tunnels nav{padding:10px}#prism-tunnels .brand{width:100%;margin:0}#prism-tunnels main{padding:18px 12px}}
+    @media(max-width:460px){#prism-tunnels .pair{grid-template-columns:1fr}#prism-tunnels .hero{padding:15px}#prism-tunnels .power{width:46px;height:46px;font-size:25px}}
+  </style>
+  <div class="workspace">
+  <nav aria-label="Ana menü"><div class="brand"><img src="../../assets/icon.png" alt="">OpenPrism</div><button type="button" data-screen="connection" aria-pressed="false">◎　Bağlantı</button><button type="button" data-screen="profiles" aria-pressed="false">▤　Profiller</button><button type="button" data-screen="advanced" aria-pressed="true">≋　Gelişmiş bağlantı</button><button type="button" disabled>☷　Hizmetler</button><button type="button" disabled>⚙　Ayarlar</button></nav>
+  <main>
+    <section id="prism-profile-screen" hidden>
+      <small class="eyebrow">Yönlendirme</small><h2>Profiller</h2>
+      <p>Bağlantı noktalarını ve taşıma ayarlarını düzenle.</p>
+      <div class="tabs" id="prism-tabs" role="group" aria-label="Profil türleri"></div>
+      <div class="panel">
+        <div class="pair">
+          <label>Profil adı<input id="prism-name" value="Edge tüneli" maxlength="48"></label>
+          <label id="prism-server-label">Sunucu<input id="prism-server" value="tunnel.example"></label><label id="prism-port-label">Port<input id="prism-port" type="number" min="1" max="65535" value="8388"></label>
+          <label id="prism-secret-label"><span id="prism-auth">Parola</span><input id="prism-secret" type="password" placeholder="Örnek alan · gerçek anahtar girme" autocomplete="off"></label>
+          <label id="prism-extra-label"><span id="prism-extra-title">Şifreleme</span><select id="prism-extra"></select></label>
+        </div>
+        <div><button type="button" class="accent" data-screen="connection">Bağlantıya dön →</button></div>
+      </div>
+    </section>
+    <section id="prism-advanced-screen">
+      <small class="eyebrow">Bağlantı</small><h2>Gelişmiş bağlantı</h2>
+      <p>HTTP Payload ve TLS / SNI paketlerini düzenle.</p>
+      <div class="tabs" role="group" aria-label="Ayar türü"><button type="button" data-preset-tab="http" aria-pressed="true">HTTP Payload</button><button type="button" data-preset-tab="tls" aria-pressed="false">TLS / SNI</button></div>
+      <div class="panel">
+          <select id="prism-edit-preset" aria-label="Ayar türü" hidden><option value="http">HTTP Payload</option><option value="tls">TLS / SNI</option></select>
+          <div id="prism-http" hidden>
+            <div class="pair"><label>Paket adı<input id="prism-http-name" value="Ofis CONNECT"></label><label>Host<input id="prism-host" value="tunnel.example:22"></label></div>
+            <div class="pair controls"><label>Payload türü<select><option>Normal</option></select></label><label>İstek yöntemi<select id="prism-method"><option>CONNECT</option><option>GET</option><option>HEAD</option></select></label></div>
+            <details><summary>Enjeksiyon ve sorgu seçenekleri</summary><div class="controls"><label>Enjeksiyon yöntemi<select><option>Normal</option></select></label><div class="pair"><fieldset><legend>Sorgu</legend><label><input type="checkbox">Front Query</label><label><input type="checkbox">Back Query</label></fieldset><fieldset><legend>Ek seçenekler</legend><label><input type="checkbox">Dual Connect</label><label><input type="checkbox">Rotate</label></fieldset></div><small>Bu gelişmiş seçenekler yalnızca arayüz taslağında gösterilir.</small></div></details>
+            <details><summary>Yaygın başlıklar</summary><div class="groups" id="prism-headers"></div></details>
+            <details><summary>Özel başlıklar</summary><div class="pair"><label>Başlık adı<input placeholder="X-Client-Name"></label><label>Değer<input placeholder="OpenPrism"></label></div></details>
+            <details id="prism-preview"><summary>Payload önizlemesi</summary><output id="prism-output"></output></details>
+            <div class="controls"><div><button type="button" id="prism-preview-button">Önizle</button> <button type="button" class="accent" id="prism-generate">Oluştur</button> <button type="button" data-screen="connection">Vazgeç</button></div></div>
+          </div>
+          <div id="prism-tls" hidden><div class="controls"><label>Paket adı<input id="prism-tls-name" value="Özel TLS adı"></label><div class="pair"><label>TLS sunucu adı (SNI)<input placeholder="tunnel.example"></label><label>TLS sürümü<select><option>Otomatik</option><option>TLS 1.3</option><option>TLS 1.2</option></select></label></div><small>Sertifika doğrulaması açık kalır.</small><div><button type="button" class="accent" id="prism-save-tls">Kaydet</button> <button type="button" data-screen="connection">Vazgeç</button></div></div></div>
+          <small id="prism-feedback" role="status">Arayüz taslağı · Ağ işlemi yapmaz</small>
+      </div>
+    </section>
+    <section id="prism-connection-screen" hidden>
+      <small class="eyebrow">Genel bakış</small><h2>Bağlantın kontrolünde.</h2>
+      <p>Nasıl bağlanacağını seç ve tek dokunuşla başla.</p>
+      <div class="hero"><div><small>● Bağlı değil</small><h3>Hazır olduğunda bağlan.</h3><p>Seçtiğin profil ile trafiğini yönlendir.</p></div><span class="power" aria-hidden="true">⏻</span></div>
+      <div class="panel">
+        <div class="pair connection-picker"><label>Gelişmiş bağlantı ayarı<select id="prism-preset"><option value="">Yok · varsayılan</option><option value="http">Ofis CONNECT</option><option value="tls">Özel TLS adı</option></select></label><label>Profil<select id="prism-active"></select></label></div>
+        <small id="prism-compat" role="status"></small>
+        <div><button type="button" data-screen="profiles">Profili düzenle</button> <button type="button" data-screen="advanced">Gelişmiş ayarları düzenle</button></div>
+        <div class="route"><h3>Trafik yönlendirme</h3><p>Uygulamalar için bağlantı kurallarını seç.</p><div class="scope"><span>Tüm trafik</span><span>Yalnızca seçilenler</span><span>Seçilenler hariç</span></div><div class="rule-card">Microsoft Edge <small><code>msedge.exe</code> → <strong data-route></strong></small></div><small>Diğer uygulamalar → Doğrudan</small><small id="prism-tcp" hidden>SSH yalnızca TCP taşır; seçili UDP doğrudan çıkmaz.</small></div>
+      </div>
+    </section>
+  </main>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('prism-tunnels');
+      const get = key => root.querySelector('#prism-' + key);
+      const options = {
+        WireGuard: [0,'','Sağlayıcı',['Cloudflare WARP','Özel WireGuard']],
+        ByeDPI: [0,'','Strateji',['Standart','Özel']],
+        Zapret: [0,'','Strateji',['Standart','Özel']],
+        Shadowsocks: [8388,'Parola','Şifreleme',['2022-blake3-aes-128-gcm','aes-256-gcm']],
+        VLESS: [443,'UUID','Taşıma',['TCP + TLS','WebSocket + TLS']],
+        VMess: [443,'UUID','Taşıma',['TCP + TLS','WebSocket + TLS']],
+        Hysteria2: [443,'Parola','Taşıma',['QUIC + TLS']],
+        SSH: [22,'Parola','Kimlik doğrulama',['Parola','Özel anahtar']]
+      };
+      const names = {Shadowsocks:'Edge tüneli', WireGuard:'Cloudflare WARP'};
+      const drafts = {};
+      let editing;
+      function update() {
+        const type = get('active').value;
+        const preset = get('preset').value;
+        const tls = ['VLESS','VMess','Hysteria2'].includes(type);
+        const compatible = !preset || (preset === 'http' ? type === 'SSH' : tls);
+        get('compat').textContent = compatible ? (preset ? 'Ayar paketi bu profille uyumlu.' : '') : 'Bu ayar paketi seçili profille uyumlu değil. Bağlanmak için seçimi değiştir.';
+        get('tcp').hidden = type !== 'SSH';
+        get('auth').textContent = editing === 'SSH' && get('extra').selectedIndex === 1 ? 'Özel anahtar' : options[editing][1];
+        root.querySelectorAll('[data-route]').forEach(node => node.textContent = get('active').selectedOptions[0].textContent);
+        get('http').hidden = get('edit-preset').value !== 'http';
+        get('tls').hidden = get('edit-preset').value !== 'tls';
+        root.querySelectorAll('[data-preset-tab]').forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.presetTab === get('edit-preset').value)));
+      }
+      function changeProtocol(type) {
+        if (editing) drafts[editing] = ['name','server','port','extra'].map(key => get(key).value);
+        editing = type;
+        const [port, , title, choices] = options[type];
+        get('secret').value = '';
+        get('extra-title').textContent = title;
+        get('extra').replaceChildren(...choices.map(choice => new Option(choice)));
+        const fields = drafts[type] || [names[type] || type,'tunnel.example',port,choices[0]];
+        ['name','server','port','extra'].forEach((key,index) => get(key).value = fields[index]);
+        ['port','server','secret'].forEach(key => get(key + '-label').hidden = !port);
+        get('tabs').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.textContent === type)));
+        update();
+      }
+      Object.keys(options).forEach(type => {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.textContent = type;
+        tab.onclick = () => changeProtocol(type);
+        get('tabs').append(tab);
+        get('active').add(new Option(names[type] ? names[type] + ' · ' + type : type,type));
+      });
+      get('active').value = 'Shadowsocks';
+      root.querySelectorAll('[data-preset-tab]').forEach(tab => tab.onclick = () => {
+        get('edit-preset').value = tab.dataset.presetTab;
+        update();
+      });
+      const headers = {
+        'Proxy':['X-Forwarded-Host','X-Forwarded-For','X-Forwarded-Proto','Proxy-Connection','X-Real-IP','Front-End-Https'],
+        'Bağlantı':['Keep-Alive','Connection','Upgrade','HTTP2-Settings'],
+        'İstemci':['User-Agent','Referer','Origin','Host']
+      };
+      Object.entries(headers).forEach(([name, fields]) => {
+        const group = document.createElement('fieldset');
+        const legend = document.createElement('legend');
+        const grid = document.createElement('div');
+        grid.className = 'pair';
+        legend.textContent = name;
+        fields.forEach(field => {
+          const label = document.createElement('label');
+          const box = document.createElement('input');
+          box.type = 'checkbox';
+          label.append(box, field);
+          grid.append(label);
+        });
+        group.append(legend,grid);
+        get('headers').append(group);
+      });
+      get('preview-button').onclick = () => {
+        get('output').textContent = ['İstek: ' + get('method').value,'Hedef: ' + (get('host').value.trim() || '—')].join('\n');
+        get('preview').open = true;
+      };
+      function savePreset(type) {
+        const name = get(type + '-name').value.trim();
+        if (!name) { get('feedback').textContent = 'Paket adını gir.'; return; }
+        [...get('preset').options].find(option => option.value === type).textContent = name;
+        get('feedback').textContent = 'Paket Bağlantı ekranındaki listeye eklendi · yalnızca bu önizlemede.';
+      }
+      get('generate').onclick = () => { get('preview-button').click(); savePreset('http'); };
+      get('save-tls').onclick = () => savePreset('tls');
+      ['active','preset','edit-preset','extra'].forEach(key => get(key).addEventListener('change',update));
+      get('name').addEventListener('input', () => {
+        [...get('active').options].find(option => option.value === editing).textContent = (get('name').value.trim() || 'Adsız profil') + ' · ' + editing;
+        update();
+      });
+      root.querySelectorAll('[data-screen]').forEach(button => button.addEventListener('click', () => {
+        const screen = button.dataset.screen;
+        get('profile-screen').hidden = screen !== 'profiles';
+        get('connection-screen').hidden = screen !== 'connection';
+        get('advanced-screen').hidden = screen !== 'advanced';
+        root.querySelectorAll('nav [data-screen]').forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.screen === screen)));
+      }));
+      changeProtocol('Shadowsocks');
+    })();
+  </script>
+</div>

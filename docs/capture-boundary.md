@@ -1,6 +1,6 @@
 # Selective packet boundary — 0.3.0
 
-The broker starts WGTun.Tun, which embeds pinned sing-box 1.14.4 and sing-tun.
+The broker starts OpenPrism.Tun, which embeds pinned sing-box 1.14.4 and sing-tun.
 ProxiFyre and the Windows Packet Filter prerequisite have been removed from
 installation and runtime. There is no default-route Windows TUN adapter.
 
@@ -11,7 +11,7 @@ pre-existing TCP connections without a captured SYN, unsupported fragments,
 link-local/multicast and native DNS remain direct. This is fail-open routing,
 not a kill switch or an atomic kernel per-process enforcement boundary.
 
-WGTun's existing rule compiler supplies ordered rules to sing-box's matcher.
+OpenPrism's existing rule compiler supplies ordered rules to sing-box's matcher.
 Exact Windows paths/names are adapted to anchored case-insensitive regexes.
 Direct exceptions win. Only positive selections enter the in-process sing-tun
 gVisor stack. Excluded packets are reinjected without proxy/TUN processing;

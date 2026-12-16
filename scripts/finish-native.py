@@ -1,5 +1,5 @@
 from pathlib import Path
-p=Path('src/WGTun.Native/src/main.rs')
+p=Path('src/OpenPrism.Native/src/main.rs')
 s=p.read_text(encoding='utf-8').replace('mod bridge;', 'mod bridge;\nmod widgets;\nmod tray;')
 s=s.replace('    capture_frame: u8,','    capture_frame: u8,\n    tray: Option<tray::Tray>,\n    quitting: bool,')
 s=s.replace('            capture_frame: 0,','            capture_frame: 0,\n            tray: if offline { None } else { tray::Tray::new(cc.egui_ctx.clone()) },\n            quitting: false,')

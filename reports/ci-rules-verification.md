@@ -1,0 +1,11 @@
+# CI and rules verification
+
+CI run 43699096595 tested commit `7036c10827b78d5310d36551097dc22f98086db8` and failed in the Windows installer fixture after all five native Rust tests passed. Windows PowerShell could not find `Get-FileHash` in the inherited module path. The fixture now supplies the Windows PowerShell system module directory to its child process; the fixture passes locally even with an invalid inherited module path. This is a local change, not a rerun of that CI commit.
+
+The default backend contract previously exercised a packaged artifact rather than the current build, yielding a missing `components` key locally. It now targets the Debug service build by default; current source supplies components. The contract accepts additional broker components and all supported languages. A fresh service build and the contract passed locally.
+
+Local checks passed: WGTun.Checks, WGTun.CaptureBoundary, WGTun.DependencyChecks, five native Rust tests, service build, and installer fixture (including an invalid inherited module path). Capture checks cover supported folder boundaries across profiles and scopes, rejection of destination IP and full executable path rules, process-name exclusions and protocol-specific exclusions. Installer checks cover unsigned and tampered packages, traversal, validation-only, and preservation of modified files.
+
+The CI sing-box configuration verification was not run locally: it can download and extract a dependency and clean up its temporary directory, outside the requested scope. Live host behavior was not tested. Fixture directories were retained. Existing untracked user file `scripts/start-admin-runner.cmd` was preserved.
+
+2026-11-15 local CI sing-box verification: `dotnet run --project src/WGTun.Service -- verify-configs artifacts/config-checks` exited 0 and returned `{"success":true,"message":"Pinned sing-box accepted 14 generated configurations."}`. The harness verifies the pinned v1.14.4 archive hash before extraction, runs sing-box check on each JSON, and validates the resolved cleanup path is under the system temp root before recursive deletion. After the run, no `OpenPrism-config-check-*` directories remained in the system temp root. No live network or service settings were changed.

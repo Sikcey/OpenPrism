@@ -259,7 +259,7 @@ fn run(mut c: Command, input: Option<&Value>) -> Result<Vec<u8>, String> {
     Ok(output)
 }
 fn api(root: &Path, args: &[&str], input: Option<&Value>) -> Result<Value, String> {
-    let mut c = command(&root.join("backend/WGTun.Service.exe"));
+    let mut c = command(&root.join("backend/OpenPrism.Service.exe"));
     c.args(args);
     let output = run(c, input)?;
     let value: Value = serde_json::from_slice(&output)
@@ -321,6 +321,7 @@ fn script(plan: &Plan, validate: bool) -> Result<(), String> {
 pub fn scan(plan: Plan, tx: Sender<Event>) {
     let result = (|| {
         script(&plan, true)?;
+        api(&plan.package, &["migrate-profile"], None)?;
         let snapshot = api(&plan.package, &["scan"], None)?;
         let apps = snapshot["applications"]
             .as_array()
@@ -347,6 +348,7 @@ pub fn install(plan: Plan, tx: Sender<Event>) {
         location(&plan.location.to_string_lossy(), &plan.package)?;
         progress(0.04, "Paket bütünlüğü doğrulanıyor…");
         script(&plan, true)?;
+        api(&plan.package, &["migrate-profile"], None)?;
         let snapshot = api(&plan.package, &["scan", "--status-only"], None)?;
         if !snapshot["hasWarpAccount"].as_bool().unwrap_or(false) && !plan.consent {
             return Err(
@@ -403,18 +405,42 @@ pub fn install(plan: Plan, tx: Sender<Event>) {
     });
 }
 
+fn legacy_startup(key: &winreg::RegKey) -> bool {
+    let Ok(value) = key.get_value::<String, _>("WGTun") else {
+        return false;
+    };
+    let Some((exe, args)) = value.strip_prefix('"').and_then(|s| s.split_once('"')) else {
+        return false;
+    };
+    Path::new(exe).is_absolute()
+        && Path::new(exe)
+            .file_name()
+            .is_some_and(|name| name.eq_ignore_ascii_case("WGTun.exe"))
+        && matches!(args.trim(), "" | "--startup")
+}
+
+pub fn initial_startup() -> bool {
+    use winreg::{enums::HKEY_CURRENT_USER, RegKey};
+    RegKey::predef(HKEY_CURRENT_USER)
+        .open_subkey(r"Software\Microsoft\Windows\CurrentVersion\Run")
+        .is_ok_and(|key| key.get_raw_value("OpenPrism").is_ok() || legacy_startup(&key))
+}
+
 fn startup(location: &Path, enabled: bool) -> Result<(), String> {
     use winreg::{enums::HKEY_CURRENT_USER, RegKey};
     let update = || -> std::io::Result<()> {
         let (key, _) = RegKey::predef(HKEY_CURRENT_USER)
             .create_subkey(r"Software\Microsoft\Windows\CurrentVersion\Run")?;
         if enabled {
-            let exe = location.join("WGTun.exe");
-            key.set_value("WGTun", &format!("\"{}\" --startup", exe.display()))?;
-        } else if let Err(error) = key.delete_value("WGTun") {
+            let exe = location.join("OpenPrism.exe");
+            key.set_value("OpenPrism", &format!("\"{}\" --startup", exe.display()))?;
+        } else if let Err(error) = key.delete_value("OpenPrism") {
             if error.kind() != std::io::ErrorKind::NotFound {
                 return Err(error);
             }
+        }
+        if legacy_startup(&key) {
+            key.delete_value("WGTun")?;
         }
         Ok(())
     };
@@ -427,7 +453,7 @@ fn shortcut(location: &Path) -> Result<(), String> {
     let mut c =
         command(&PathBuf::from(system).join("System32/WindowsPowerShell/v1.0/powershell.exe"));
     c.args(["-NoProfile","-NonInteractive","-Command", "$ErrorActionPreference='Stop'; $p=Join-Path ([Environment]::GetFolderPath('Desktop')) 'OpenPrism.lnk'; if(Test-Path -LiteralPath $p){$old=(New-Object -ComObject WScript.Shell).CreateShortcut($p); if($old.TargetPath -ne $env:OPENPRISM_TARGET){throw 'Existing shortcut preserved'}}; $s=(New-Object -ComObject WScript.Shell).CreateShortcut($p); $s.TargetPath=$env:OPENPRISM_TARGET; $s.WorkingDirectory=$env:OPENPRISM_LOCATION; $s.Save()"]);
-    c.env("OPENPRISM_TARGET", location.join("WGTun.exe"))
+    c.env("OPENPRISM_TARGET", location.join("OpenPrism.exe"))
         .env("OPENPRISM_LOCATION", location);
     run(c, None).map(|_| ())
 }

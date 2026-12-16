@@ -9,7 +9,7 @@ import subprocess
 import time
 
 root = Path(__file__).resolve().parent.parent
-backend = str(root / "artifacts/OpenPrism/backend/WGTun.Service.exe")
+backend = str(root / "artifacts/OpenPrism/backend/OpenPrism.Service.exe")
 probe_dir = root / "artifacts/network-probe"
 probe_dir.mkdir(exist_ok=True)
 probe = probe_dir / "OpenPrismProbe.exe"

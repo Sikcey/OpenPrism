@@ -188,7 +188,7 @@ struct Installer {
 
 impl Installer {
     fn new(package: PathBuf, uninstall_only: bool) -> Self {
-        let path = r"%LOCALAPPDATA%\OpenPrism".to_owned();
+        let path = r"%LOCALAPPDATA%\Programs\OpenPrism".to_owned();
         let free_space = backend::free_bytes(&path);
         let payload_size = backend::payload_bytes(&package);
         Self {
@@ -200,7 +200,7 @@ impl Installer {
                 location: PathBuf::new(),
                 byedpi: false,
                 zapret: false,
-                startup: false,
+                startup: backend::initial_startup(),
                 shortcut: true,
                 consent: false,
                 apps: Vec::new(),
@@ -299,7 +299,7 @@ impl Installer {
             4 => self.start(false),
             5 => {
                 if self.launch
-                    && std::process::Command::new(self.plan.location.join("WGTun.exe"))
+                    && std::process::Command::new(self.plan.location.join("OpenPrism.exe"))
                         .current_dir(&self.plan.location)
                         .spawn()
                         .is_err()

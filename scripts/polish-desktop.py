@@ -1,8 +1,8 @@
 from pathlib import Path
-p=Path('src/WGTun.Desktop/MainWindow.xaml.cs')
+p=Path('src/OpenPrism.Desktop/MainWindow.xaml.cs')
 s=p.read_text(encoding='utf-8')
 translations={
-'Checking connection status…':'Durum kontrol ediliyor…','Open WGTun':'WGTun’u aç','Exit':'Çıkış',
+'Checking connection status…':'Durum kontrol ediliyor…','Open OpenPrism':'OpenPrism’u aç','Exit':'Çıkış',
 'Working…':'İşlem sürüyor…','Connected.':'Motor çalışıyor.','Ready to connect.':'Bağlanmaya hazırsın.',
 'DPI bypass':'DPI aşma','Change ?':'Değiştir ↗','DPI bypass · Selected profile':'DPI aşma · Seçili profil','WireGuard · Selected profile':'WireGuard · Seçili profil',
 'Refresh status':'Durumu yenile','Traffic routing':'Trafik yönlendirme','All traffic':'Tüm trafik','Selected only':'Yalnızca seçilenler','Except selected':'Seçilenler hariç',

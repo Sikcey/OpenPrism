@@ -1,1 +1,0 @@
-namespace WGTun.Core; internal static class TunBuildIdentity { internal const string Sha256 = "8FCCE27EC007970732DB2DDC8E220C66F92FF698877C3C250C98676F4E5E85C1"; }

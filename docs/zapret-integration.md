@@ -73,9 +73,9 @@ DoH/bootstrap fiziksel çıkışa bağlanır; çözümleyiciye erişmek için ç
 
 ## Hizmet / sürücü yaşam döngüsü
 
-Mevcut WGTunBroker kullanılır. Kurulum/güncelleme yönetici onayı gerektirebilir; normal bağlanma işlemleri yetkili hizmet üzerinden yürür. Winws, kullanıcı tarafından yazılabilir dizinden SYSTEM yetkisiyle başlatılmaz.
+Mevcut OpenPrismBroker kullanılır. Kurulum/güncelleme yönetici onayı gerektirebilir; normal bağlanma işlemleri yetkili hizmet üzerinden yürür. Winws, kullanıcı tarafından yazılabilir dizinden SYSTEM yetkisiyle başlatılmaz.
 
-Genel `sc stop/delete WinDivert` uygulanmaz. Başka VPN, firewall veya DPI aracının kullandığı sürücü bozulabilir. Uyumlu mevcut sürücü kullanılabiliyorsa sahipliği devralmadan kullanılır. Uyumsuz veya sahipliği belirsiz sürücü tespit edilirse işlem açık hata ile durur. WGTun kendi süreçlerini ve WinDivert handle'larını kapatır; paylaşılan sürücünün kaydı yalnızca WGTun'un oluşturduğu kanıtlandığında ve güvenli kaldırma koşulları sağlandığında kaldırılır.
+Genel `sc stop/delete WinDivert` uygulanmaz. Başka VPN, firewall veya DPI aracının kullandığı sürücü bozulabilir. Uyumlu mevcut sürücü kullanılabiliyorsa sahipliği devralmadan kullanılır. Uyumsuz veya sahipliği belirsiz sürücü tespit edilirse işlem açık hata ile durur. OpenPrism kendi süreçlerini ve WinDivert handle'larını kapatır; paylaşılan sürücünün kaydı yalnızca OpenPrism'un oluşturduğu kanıtlandığında ve güvenli kaldırma koşulları sağlandığında kaldırılır.
 
 Süreçler suspended başlatılır, Job Object'e atanır, ardından devam ettirilir. Ön kontrol veya başlangıç hatası bütün yeni oturumu kapatır; kısmi başarı kaydedilmez. Bağlan, bağlantıyı kes, mod değişimi, GoodCheck taraması ve ağ yeniden bağlamaları aynı oturum koordinasyonuna tabidir.
 
@@ -98,7 +98,7 @@ Olaylar birleştirilir; iptal edilebilir tek bir yeniden bağlama çalışır. Y
 
 ## Düzeltilmiş uygulama talimatı
 
-Mevcut sing-box tabanlı WGTun'a, uygulama/IP bazlı ayrımı fiziksel çıkışta da koruyan bir Zapret modu ekle. Önce seçili ve seçili olmayan akışları winws NETWORK filtresinin ayırabildiğini kanıtlayan küçük bir Windows prototipi oluştur. Fiziksel ifIdx ve iki direct tag'in tek başına izolasyon sağlamadığını varsay. Relay / Windows soket rezervasyonu veya WFP tasarımının güvenilirliğini ölçmeden modu arayüzde kullanılabilir yapma.
+Mevcut sing-box tabanlı OpenPrism'a, uygulama/IP bazlı ayrımı fiziksel çıkışta da koruyan bir Zapret modu ekle. Önce seçili ve seçili olmayan akışları winws NETWORK filtresinin ayırabildiğini kanıtlayan küçük bir Windows prototipi oluştur. Fiziksel ifIdx ve iki direct tag'in tek başına izolasyon sağlamadığını varsay. Relay / Windows soket rezervasyonu veya WFP tasarımının güvenilirliğini ölçmeden modu arayüzde kullanılabilir yapma.
 
 Sonra yukarıdaki modülleri mevcut kalıcı yetkili hizmete entegre et. Başkalarına ait WinDivert hizmetlerini silme. Varsayılan fiziksel rotayı otomatik çöz, doğrulanmış sürüm ve filtreleri kullan, seçili modun yanı sıra DNS ve IPv6 davranışını açıkça tanımla. Ağ geçişinde sıfır paket kaybı yerine otomatik toparlanma hedefle. Test edilmemiş kernel/driver ve canlı ağ davranışlarına production-ready etiketi koyma.
 

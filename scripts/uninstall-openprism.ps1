@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$InstallDirectory = (Join-Path $env:LOCALAPPDATA 'OpenPrism'), [switch]$Fixture, [switch]$Interactive)
+param([string]$InstallDirectory = (Join-Path $env:LOCALAPPDATA 'Programs/OpenPrism'), [switch]$Fixture, [switch]$Interactive)
 $ErrorActionPreference = 'Stop'
 $install = [IO.Path]::GetFullPath($InstallDirectory).TrimEnd('\')
 if ($Fixture -and -not $install.StartsWith((Join-Path $env:TEMP 'OpenPrism-Fixture-'), [StringComparison]::OrdinalIgnoreCase)) { throw 'Fixture escaped temporary directory.' }
@@ -47,18 +47,18 @@ foreach ($entry in $manifest.files) {
     if (-not $Fixture -and $relative.StartsWith('backend/') -and (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $entry.sha256) { throw 'Modified backend preserved; cleanup cannot safely execute it.' }
 }
 if (-not $Fixture) {
-    Get-Process WGTun -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq (Join-Path $install 'WGTun.exe') } | Stop-Process -Force
-    $result = & (Join-Path $install 'backend/WGTun.Service.exe') --uninstall-app | ConvertFrom-Json
+    Get-Process OpenPrism -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq (Join-Path $install 'OpenPrism.exe') } | Stop-Process -Force
+    $result = & (Join-Path $install 'backend/OpenPrism.Service.exe') --uninstall-app | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0 -or -not $result.success) { throw 'Service/data cleanup failed; application files preserved.' }
     $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-    $value = (Get-ItemProperty -LiteralPath $runKey -Name WGTun -ErrorAction SilentlyContinue).WGTun
-    if ($value -eq ('"' + (Join-Path $install 'WGTun.exe') + '" --startup')) { Remove-ItemProperty -LiteralPath $runKey -Name WGTun }
+    $value = (Get-ItemProperty -LiteralPath $runKey -Name OpenPrism -ErrorAction SilentlyContinue).OpenPrism
+    if ($value -eq ('"' + (Join-Path $install 'OpenPrism.exe') + '" --startup')) { Remove-ItemProperty -LiteralPath $runKey -Name OpenPrism }
     $desktop = [Environment]::GetFolderPath('Desktop')
     if ($desktop) {
         $link = Join-Path $desktop 'OpenPrism.lnk'
         if ((Test-Path -LiteralPath $link -PathType Leaf) -and -not ((Get-Item -LiteralPath $link -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
             $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
-            if ($shortcut.TargetPath -eq (Join-Path $install 'WGTun.exe')) { Remove-Item -LiteralPath $link -Force }
+            if ($shortcut.TargetPath -eq (Join-Path $install 'OpenPrism.exe')) { Remove-Item -LiteralPath $link -Force }
         }
     }
 }

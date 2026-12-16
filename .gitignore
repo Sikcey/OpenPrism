@@ -11,6 +11,7 @@ vendor/*
 **/target-redesign*/
 **/__pycache__/
 *.log
+src/OpenPrism.Native/capture*.png
 src/WGTun.Native/capture*.png
 
 # Downloaded runtimes and private local configuration

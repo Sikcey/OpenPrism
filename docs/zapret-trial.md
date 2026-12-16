@@ -26,7 +26,7 @@ TCP 80/443 için multisplit, UDP 443 için fake profili kullanılır. Diğer se�
 
 - `artifacts/research/zapret/relay.json`: gerçek SOCKS5 üzerinden HTTPS ve UDP/DNS testi.
 - `artifacts/config-checks/zapret.json`: sing-box tarafından kontrol edilen seçili uygulama konfigürasyonu.
-- `tests/WGTun.Checks`: Zapret enum/JSON roundtrip, `active` / `direct` ayrımı, bind_interface, DoH ve hariç tutma kuralları.
+- `tests/OpenPrism.Checks`: Zapret enum/JSON roundtrip, `active` / `direct` ayrımı, bind_interface, DoH ve hariç tutma kuralları.
 - Önceki kaynak-port/WinDivert izolasyon kanıtı: `docs/zapret-prototype.md`.
 
 Bu paketin hazırlanması sırasında yükseltilmiş relay+winws tekrar testinin Windows yönetici onayı iptal edildi. SOCKS5 üzerinden gerçek HTTPS ve UDP/DNS testi geçti; mevcut winws ile fiziksel izolasyon önceki prototipte doğrulandı. Yeni entegre modun hizmet üzerinden uçtan uca TUN testi henüz tamamlanmadı.

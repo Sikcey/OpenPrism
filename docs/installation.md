@@ -2,9 +2,15 @@
 
 ## Development package
 
-Build with scripts/build-native.ps1. The GUI and backend must stay together. Core setup installs sing-box and the process-capture payload; the chosen ByeDPI or Zapret engine is optional and separate. The new selective packet ingress uses pinned WinDivert; ProxiFyre and the NDIS Windows Packet Filter prerequisite are no longer installed. UI, broker and WGTun.Tun.exe must be a matched build.
+Build with scripts/build-native.ps1. The GUI and backend must stay together. Core setup installs sing-box and the process-capture payload; the chosen ByeDPI or Zapret engine is optional and separate. The new selective packet ingress uses pinned WinDivert; ProxiFyre and the NDIS Windows Packet Filter prerequisite are no longer installed. UI, broker and OpenPrism.Tun.exe must be a matched build.
 
-Open the standalone `OpenPrism-Installer.exe`. The wizard verifies the embedded package, prepares the existing WARP account or creates a free account after you accept the Cloudflare terms, and creates rules only for apps you select. Setup uses one administrator approval for the Windows service and all selected components. The default destination is the current user's `%LOCALAPPDATA%\OpenPrism`, and setup registers a Windows uninstall entry. To use an extracted package instead, open `OpenPrism-Setup.exe` directly.
+Open the standalone `OpenPrism-Installer.exe`. The wizard verifies the embedded package, prepares the existing WARP account or creates a free account after you accept the Cloudflare terms, and creates rules only for apps you select. Setup uses one administrator approval for the Windows service and all selected components. The default destination is the current user's `%LOCALAPPDATA%\Programs\OpenPrism`, and setup registers a Windows uninstall entry. To use an extracted package instead, open `OpenPrism-Setup.exe` directly.
+
+## Upgrading a WGTun installation
+
+Run OpenPrism Setup from the Windows account that owns the WGTun installation. Setup copies settings, WireGuard profiles and encrypted WARP credentials from `%LOCALAPPDATA%\WGTun` into `%LOCALAPPDATA%\OpenPrism`, preserving existing OpenPrism files. It also carries over the Windows sign-in launch choice.
+
+Setup imports the saved service profile and compatible optional components, starts `OpenPrismBroker` and checks its health before disabling `WGTunBroker`. If the service switch fails, setup attempts to restart the previous service if it was running. The old files and disabled service registration are retained for recovery.
 
 ## Unsigned preview releases
 
@@ -22,7 +28,7 @@ No certificate is bundled, and no signed release was produced during this work. 
 
 ## Removal
 
-Optional engines have separate controls. WGTun, sing-box and capture are core components and have no separate removal buttons. Bulk removal stops the owned process tree, unregisters the broker, removes matching owned firewall/WinDivert registrations and recognized files. It does not remove the shared Windows Packet Filter driver or reset system networking.
+Optional engines have separate controls. OpenPrism, sing-box and capture are core components and have no separate removal buttons. Bulk removal stops the owned process tree, unregisters the broker, removes matching owned firewall/WinDivert registrations and recognized files. It does not remove the shared Windows Packet Filter driver or reset system networking.
 
 Open `OpenPrism-Uninstall.exe`, select **Kaldır…** in setup, or uninstall OpenPrism from **Settings → Apps → Installed apps** after installing this package. The native removal wizard displays the registered installation directory and asks for confirmation before removing the service, settings, local WARP credentials and verified application files. Unknown or modified files are preserved. No restore point is created.
 

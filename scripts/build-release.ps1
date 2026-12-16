@@ -17,7 +17,7 @@ function Sign-ReleaseFile([string]$file) {
     $check = Get-AuthenticodeSignature -LiteralPath $file
     if ($check.Status -ne 'Valid' -or $check.SignerCertificate.Thumbprint -ne $cert.Thumbprint -or $check.SignerCertificate.Subject -ne $ExpectedPublisher -or -not $check.TimeStamperCertificate) { throw "Signature verification failed: $file" }
 }
-$own = @((Join-Path $out 'WGTun.exe'), (Join-Path $out 'OpenPrism-Setup.exe'), (Join-Path $out 'OpenPrism-Uninstall.exe'), (Join-Path $out 'backend/WGTun.Service.exe'), (Join-Path $out 'backend/WGTun.Core.dll'), (Join-Path $out 'backend/WGTun.Service.dll'), (Join-Path $out 'install-openprism.ps1'), (Join-Path $out 'uninstall-openprism.ps1'))
+$own = @((Join-Path $out 'OpenPrism.exe'), (Join-Path $out 'OpenPrism-Setup.exe'), (Join-Path $out 'OpenPrism-Uninstall.exe'), (Join-Path $out 'backend/OpenPrism.Service.exe'), (Join-Path $out 'backend/OpenPrism.Core.dll'), (Join-Path $out 'backend/OpenPrism.Service.dll'), (Join-Path $out 'install-openprism.ps1'), (Join-Path $out 'uninstall-openprism.ps1'))
 foreach ($file in $own) { Sign-ReleaseFile $file }
 $files = @(Get-ChildItem -LiteralPath $out -File -Recurse | Where-Object { $_.Name -notin @('package-manifest.json','package-manifest.p7s') } | ForEach-Object { @{ path = $_.FullName.Substring($out.Length + 1).Replace('\','/'); sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash; size = $_.Length } })
 @{ product = 'OpenPrism'; version = '0.3.0'; files = $files } | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $out 'package-manifest.json')

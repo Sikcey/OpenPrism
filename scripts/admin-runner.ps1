@@ -32,7 +32,7 @@ while ($running) {
             $line = $pendingRead.Result
             if ($null -eq $line -or $line.Length -gt 4096) { throw 'Invalid request size.' }
             $request = $line | ConvertFrom-Json
-            $backend = Join-Path $workspace 'artifacts/OpenPrism/backend/WGTun.Service.exe'
+            $backend = Join-Path $workspace 'artifacts/OpenPrism/backend/OpenPrism.Service.exe'
             $operation = [string]$request.operation
             $arguments = @()
             switch ($operation) {
@@ -42,23 +42,23 @@ while ($running) {
  }
                 'Ping' { $response = @{ success = $true; operation = $operation; elevated = $true }; break }
                 'Versions' {
-                    $files = @('C:\Program Files\WGTun\Broker\WGTun.Service.exe','C:\Program Files\WGTun\Broker\WGTun.Core.dll', (Join-Path $workspace 'artifacts/live-round2/fresh/backend/WGTun.Service.exe'), (Join-Path $workspace 'artifacts/live-round2/fresh/backend/WGTun.Core.dll'))
-                    $response = @{ success = $true; files = @($files | ForEach-Object { $f = Get-Item -LiteralPath $_; @{path=$f.FullName; version=$f.VersionInfo.FileVersion; sha256=(Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash} }); service = @(Get-CimInstance Win32_Service -Filter "Name='WGTunBroker'" | Select-Object Name,State,PathName,ProcessId) }
+                    $files = @('C:\Program Files\OpenPrism\Broker\OpenPrism.Service.exe','C:\Program Files\OpenPrism\Broker\OpenPrism.Core.dll', (Join-Path $workspace 'artifacts/live-round2/fresh/backend/OpenPrism.Service.exe'), (Join-Path $workspace 'artifacts/live-round2/fresh/backend/OpenPrism.Core.dll'))
+                    $response = @{ success = $true; files = @($files | ForEach-Object { $f = Get-Item -LiteralPath $_; @{path=$f.FullName; version=$f.VersionInfo.FileVersion; sha256=(Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash} }); service = @(Get-CimInstance Win32_Service -Filter "Name='OpenPrismBroker'" | Select-Object Name,State,PathName,ProcessId) }
                     break
                 }
                 'BackupRound2' {
                     $backup = Join-Path $round2 'private-backup'
                     if (Test-Path -LiteralPath $backup) { throw 'Backup exists; refusing overwrite.' }
                     New-Item -ItemType Directory -Path $backup | Out-Null
-                    Copy-Item -LiteralPath 'C:\Program Files\WGTun\Broker' -Destination (Join-Path $backup 'Broker') -Recurse
-                    Copy-Item -LiteralPath (Join-Path $env:LOCALAPPDATA 'WGTun') -Destination (Join-Path $backup 'UserData') -Recurse
+                    Copy-Item -LiteralPath 'C:\Program Files\OpenPrism\Broker' -Destination (Join-Path $backup 'Broker') -Recurse
+                    Copy-Item -LiteralPath (Join-Path $env:LOCALAPPDATA 'OpenPrism') -Destination (Join-Path $backup 'UserData') -Recurse
                     'complete' | Set-Content -LiteralPath (Join-Path $backup 'complete.txt')
                     $response = @{ success = $true; operation = $operation }; break
                 }
                 'InstallFresh' {
                     if (-not (Test-Path -LiteralPath (Join-Path $round2 'private-backup/complete.txt'))) { throw 'Complete BackupRound2 before fresh installation.' }
                     if (-not (Test-Path -LiteralPath (Join-Path $round2 'host.lock/owner'))) { throw 'Acquire the host lock before installation.' }
-                    $backend = Join-Path $round2 'fresh/backend/WGTun.Service.exe'; $arguments = @('--install-broker')
+                    $backend = Join-Path $round2 'fresh/backend/OpenPrism.Service.exe'; $arguments = @('--install-broker')
                 }
                 'CaptureStart' {
                     # Never stop or replace another capture session. Start fails if one is active.
@@ -80,7 +80,7 @@ while ($running) {
                 }
                 'Stop' { if ($captureOwned) { throw 'Stop the owned capture first.' }; $running = $false; $response = @{ success = $true; operation = $operation }; break }
                 'Snapshot' {
-                    $response = @{ success = $true; operation = $operation; routes = @(Get-NetRoute | Select-Object InterfaceIndex, DestinationPrefix, NextHop, RouteMetric); dns = @(Get-DnsClientServerAddress | Select-Object InterfaceIndex, AddressFamily, ServerAddresses); service = @(Get-Service WGTunBroker -ErrorAction SilentlyContinue | Select-Object Name, Status) }
+                    $response = @{ success = $true; operation = $operation; routes = @(Get-NetRoute | Select-Object InterfaceIndex, DestinationPrefix, NextHop, RouteMetric); dns = @(Get-DnsClientServerAddress | Select-Object InterfaceIndex, AddressFamily, ServerAddresses); service = @(Get-Service OpenPrismBroker -ErrorAction SilentlyContinue | Select-Object Name, Status) }
                     break
                 }
                 'InstallCore' { $arguments = @('--install-broker') }

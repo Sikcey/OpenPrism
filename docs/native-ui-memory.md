@@ -46,7 +46,7 @@ are not resident/private attribution and must not be added to process memory.
 
 The vendored runtime patch preserves OS close cancellation, hide/show, completed
 viewport commands, and delayed/worker repaint dispatch. See
-`vendor/egui_software_backend/WGTUN-PATCHES.md` and its retained licenses.
+`vendor/egui_software_backend/OPENPRISM-PATCHES.md` and its retained licenses.
 
 ## Verification
 
@@ -64,15 +64,15 @@ viewport commands, and delayed/worker repaint dispatch. See
 Build and regression commands:
 
 ```powershell
-cargo build --manifest-path src/WGTun.Native/Cargo.toml --release
-cargo test --manifest-path src/WGTun.Native/Cargo.toml
-cargo run --manifest-path src/WGTun.Native/Cargo.toml --example software_lifecycle --release
+cargo build --manifest-path src/OpenPrism.Native/Cargo.toml --release
+cargo test --manifest-path src/OpenPrism.Native/Cargo.toml
+cargo run --manifest-path src/OpenPrism.Native/Cargo.toml --example software_lifecycle --release
 ```
 
 Reproduce a paired process sample in PowerShell:
 
 ```powershell
-$exe = (Resolve-Path src/WGTun.Native/target/release/wgtun-native.exe).Path
+$exe = (Resolve-Path src/OpenPrism.Native/target/release/openprism-native.exe).Path
 foreach ($renderer in @('software', 'glow')) {
     $flags = @('--inspect-only', '--smoke-no-network', "--$renderer")
     $owned = Start-Process $exe -ArgumentList $flags -PassThru
@@ -93,8 +93,8 @@ foreach ($renderer in @('software', 'glow')) {
 }
 ```
 
-For longer lifecycle idle sampling, set `WGTUN_LIFECYCLE_CLOSE_MS=3500` and
-`WGTUN_LIFECYCLE_HIDDEN_MS=3500` when launching the example. These affect only
+For longer lifecycle idle sampling, set `OPENPRISM_LIFECYCLE_CLOSE_MS=3500` and
+`OPENPRISM_LIFECYCLE_HIDDEN_MS=3500` when launching the example. These affect only
 the regression example, not the shipped UI.
 
 Primary sources:

@@ -1,11 +1,19 @@
 [CmdletBinding()]
 param([string]$PackageDirectory = $PSScriptRoot,
-      [string]$InstallDirectory = (Join-Path $env:LOCALAPPDATA 'OpenPrism'),
+      [string]$InstallDirectory = (Join-Path $env:LOCALAPPDATA 'Programs/OpenPrism'),
       [ValidateSet('core','byedpi','zapret','byedpi,zapret')][string]$SelectedComponent = 'core',
       [switch]$DevelopmentPackage, [switch]$ValidateOnly, [switch]$Fixture)
 $ErrorActionPreference = 'Stop'
 $package = [IO.Path]::GetFullPath($PackageDirectory).TrimEnd('\')
 $install = [IO.Path]::GetFullPath($InstallDirectory).TrimEnd('\')
+$data = Join-Path $env:LOCALAPPDATA 'OpenPrism'
+foreach ($profile in @($data, (Join-Path $env:LOCALAPPDATA 'WGTun'))) {
+    if ($install.Equals($profile, [StringComparison]::OrdinalIgnoreCase) -or
+        $profile.StartsWith($install + '\', [StringComparison]::OrdinalIgnoreCase) -or
+        $install.StartsWith($profile + '\', [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'The installation directory must be separate from the profile directories.'
+    }
+}
 function Assert-NoLinks([string]$path) {
     for ($entry = $path; $entry; $entry = Split-Path -Parent $entry) {
         if ((Test-Path -LiteralPath $entry) -and ((Get-Item -LiteralPath $entry -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Linked paths are not supported.' }
@@ -30,9 +38,20 @@ foreach ($entry in $manifest.files) {
     Assert-NoLinks $file
     if ((Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash -ne $entry.sha256) { throw "Package hash mismatch: $relative" }
 }
-foreach ($required in @('WGTun.exe','backend/WGTun.Service.exe','backend/WGTun.Core.dll','backend/WGTun.Tun.exe','uninstall-openprism.ps1')) { if (-not $seen.Contains($required)) { throw "Missing paired payload: $required" } }
+foreach ($required in @('OpenPrism.exe','backend/OpenPrism.Service.exe','backend/OpenPrism.Core.dll','backend/OpenPrism.Tun.exe','uninstall-openprism.ps1')) { if (-not $seen.Contains($required)) { throw "Missing paired payload: $required" } }
+if (Test-Path -LiteralPath $install) {
+    $installedManifest = Join-Path $install 'package-manifest.json'
+    Assert-NoLinks $installedManifest
+    if (-not (Test-Path -LiteralPath $installedManifest -PathType Leaf) -or
+        (Get-Content -LiteralPath $installedManifest -Raw | ConvertFrom-Json).product -ne 'OpenPrism') {
+        throw 'Unrecognized install directory preserved.'
+    }
+}
 if ($ValidateOnly) { Write-Output 'Package validated.'; return }
-if ((Test-Path -LiteralPath $install) -and -not (Test-Path -LiteralPath (Join-Path $install 'package-manifest.json'))) { throw 'Unrecognized install directory preserved.' }
+if (-not $Fixture) {
+    $migration = & (Join-Path $package 'backend/OpenPrism.Service.exe') migrate-profile | ConvertFrom-Json
+    if (-not $migration.success -or $LASTEXITCODE -ne 0) { throw 'The previous user profile could not be migrated.' }
+}
 $stage = $install + '-stage-' + [Guid]::NewGuid().ToString('N')
 $backup = $install + '-previous-' + [Guid]::NewGuid().ToString('N')
 New-Item -ItemType Directory -Path $stage | Out-Null
@@ -47,8 +66,8 @@ if (Test-Path -LiteralPath $install) { Move-Item -LiteralPath $install -Destinat
 try {
     Move-Item -LiteralPath $stage -Destination $install
     if (-not $Fixture) {
-        $answer = & (Join-Path $install 'backend/WGTun.Service.exe') install-service $SelectedComponent | ConvertFrom-Json
-        if (-not $answer.success -or $LASTEXITCODE -ne 0) { throw 'Paired service update failed.' }
+        $answer = & (Join-Path $install 'backend/OpenPrism.Service.exe') install-service $SelectedComponent | ConvertFrom-Json
+        if (-not $answer.success -or $LASTEXITCODE -ne 0) { throw "Paired service update failed. $($answer.message)" }
         $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenPrism'
         New-Item -Path $key -Force | Out-Null
         $command = 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "{0}" -InstallDirectory "{1}"' -f (Join-Path $install 'uninstall-openprism.ps1'), $install
@@ -57,7 +76,7 @@ try {
         } elseif ($seen.Contains('OpenPrism-Setup.exe')) {
             $command = ('"{0}" -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "{1}" -InstallDirectory "{2}" -Interactive' -f (Join-Path $PSHOME 'powershell.exe'), (Join-Path $install 'uninstall-openprism.ps1'), $install)
         }
-        foreach ($pair in @{DisplayName='OpenPrism'; DisplayVersion=[string]$manifest.version; Publisher='OpenPrism'; InstallLocation=$install; UninstallString=$command; DisplayIcon=(Join-Path $install 'WGTun.exe')}.GetEnumerator()) { New-ItemProperty -Path $key -Name $pair.Key -Value $pair.Value -PropertyType String -Force | Out-Null }
+        foreach ($pair in @{DisplayName='OpenPrism'; DisplayVersion=[string]$manifest.version; Publisher='OpenPrism'; InstallLocation=$install; UninstallString=$command; DisplayIcon=(Join-Path $install 'OpenPrism.exe')}.GetEnumerator()) { New-ItemProperty -Path $key -Name $pair.Key -Value $pair.Value -PropertyType String -Force | Out-Null }
         foreach ($name in @('NoModify','NoRepair')) { New-ItemProperty -Path $key -Name $name -Value 1 -PropertyType DWord -Force | Out-Null }
     }
 } catch {

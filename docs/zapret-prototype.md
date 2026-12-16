@@ -28,10 +28,10 @@ Kaynak: https://github.com/bol-van/zapret-win-bundle/tree/6b4375fa04f6bd7017eec3
 
 ## Kod ve kanıtlar
 
-- `src/WGTun.Core/Experimental/WindowsPortLease.cs`: süreç içi geçici TCP/UDP havuzu.
-- `src/WGTun.Core/Experimental/ZapretFilterBuilder.cs`: aile/protokol/arayüz/havuz bazlı iki yönlü filtre.
-- `src/WGTun.Core/Experimental/WinwsProbeSession.cs`: sabit payload hash'leri ve Job Object içinde kısa süreli winws testi.
-- `tests/WGTun.ZapretProbe/`: rezervasyon, gerçek çıkış, native filtre değerlendirmesi ve salt okunur paket gözlemi.
+- `src/OpenPrism.Core/Experimental/WindowsPortLease.cs`: süreç içi geçici TCP/UDP havuzu.
+- `src/OpenPrism.Core/Experimental/ZapretFilterBuilder.cs`: aile/protokol/arayüz/havuz bazlı iki yönlü filtre.
+- `src/OpenPrism.Core/Experimental/WinwsProbeSession.cs`: sabit payload hash'leri ve Job Object içinde kısa süreli winws testi.
+- `tests/OpenPrism.ZapretProbe/`: rezervasyon, gerçek çıkış, native filtre değerlendirmesi ve salt okunur paket gözlemi.
 - `artifacts/research/zapret/port-isolation.json`
 - `artifacts/research/zapret/physical-traffic.json`
 - `artifacts/research/zapret/filter-isolation.json`

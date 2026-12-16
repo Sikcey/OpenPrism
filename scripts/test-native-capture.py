@@ -1,6 +1,6 @@
 import json, subprocess, pathlib, urllib.request, urllib.error, sys
 root = pathlib.Path(__file__).resolve().parent.parent
-backend = str(root / "artifacts/OpenPrism/backend/WGTun.Service.exe")
+backend = str(root / "artifacts/OpenPrism/backend/OpenPrism.Service.exe")
 report = {"checks": []}
 def invoke(action, payload=None):
     r = subprocess.run([backend, action], input=json.dumps(payload) if payload else None, capture_output=True, text=True, timeout=45)
