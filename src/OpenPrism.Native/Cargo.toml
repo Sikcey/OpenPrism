@@ -1,6 +1,6 @@
 [package]
 name = "openprism-native"
-version = "0.3.0"
+version = "0.3.0-preview.3"
 edition = "2021"
 
 [dependencies]

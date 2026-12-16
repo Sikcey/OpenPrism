@@ -20,7 +20,7 @@ function Sign-ReleaseFile([string]$file) {
 $own = @((Join-Path $out 'OpenPrism.exe'), (Join-Path $out 'OpenPrism-Setup.exe'), (Join-Path $out 'OpenPrism-Uninstall.exe'), (Join-Path $out 'backend/OpenPrism.Service.exe'), (Join-Path $out 'backend/OpenPrism.Core.dll'), (Join-Path $out 'backend/OpenPrism.Service.dll'), (Join-Path $out 'install-openprism.ps1'), (Join-Path $out 'uninstall-openprism.ps1'))
 foreach ($file in $own) { Sign-ReleaseFile $file }
 $files = @(Get-ChildItem -LiteralPath $out -File -Recurse | Where-Object { $_.Name -notin @('package-manifest.json','package-manifest.p7s') } | ForEach-Object { @{ path = $_.FullName.Substring($out.Length + 1).Replace('\','/'); sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash; size = $_.Length } })
-@{ product = 'OpenPrism'; version = '0.3.0'; files = $files } | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $out 'package-manifest.json')
+@{ product = 'OpenPrism'; version = '0.3.0-preview.3'; files = $files } | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $out 'package-manifest.json')
 Add-Type -AssemblyName System.Security
 $manifestBytes = [IO.File]::ReadAllBytes((Join-Path $out 'package-manifest.json'))
 $cms = [Security.Cryptography.Pkcs.SignedCms]::new([Security.Cryptography.Pkcs.ContentInfo]::new($manifestBytes), $true)

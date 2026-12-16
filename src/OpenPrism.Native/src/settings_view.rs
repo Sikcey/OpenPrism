@@ -89,6 +89,13 @@ pub fn general(ui: &mut egui::Ui, settings: &mut Value) -> bool {
     });
     changed
 }
+pub fn update_release_url(update: &Value) -> Option<&str> {
+    let url = update["releaseUrl"].as_str()?;
+    (update["updateAvailable"].as_bool() == Some(true)
+        && url.starts_with("https://github.com/Sikcey/OpenPrism/releases/tag/"))
+        .then_some(url)
+}
+
 pub fn about(ui: &mut egui::Ui, update: &Value, busy: bool) -> bool {
     let mut check = false;
     section(ui, "Hakkında");
@@ -111,11 +118,8 @@ pub fn about(ui: &mut egui::Ui, update: &Value, busy: bool) -> bool {
         if !message.is_empty() {
             small(ui, &message);
         }
-        if update["updateAvailable"].as_bool() == Some(true) {
-            let url = s(update, "releaseUrl");
-            if url.starts_with("https://github.com/Sikcey/OpenPrism/") {
-                ui.hyperlink_to(locale::tr("Sürümü aç"), url);
-            }
+        if let Some(url) = update_release_url(update) {
+            ui.hyperlink_to(locale::tr("Sürümü aç"), url);
         }
         ui.separator();
         ui.horizontal_wrapped(|ui| {
@@ -130,7 +134,7 @@ pub fn about(ui: &mut egui::Ui, update: &Value, busy: bool) -> bool {
             );
         });
     });
-    section(ui, "Credits");
+    section(ui, "Katkılar");
     card(ui, |ui| {
         small(
             ui,
@@ -140,7 +144,7 @@ pub fn about(ui: &mut egui::Ui, update: &Value, busy: bool) -> bool {
             (
                 "sing-tun / WinDivert",
                 "SagerNet / basil00",
-                "Application capture",
+                "Uygulama yakalama",
                 "GPL-3.0 / LGPL-3.0",
                 "https://github.com/SagerNet/sing-tun",
             ),

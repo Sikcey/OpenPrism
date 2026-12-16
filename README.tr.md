@@ -6,6 +6,8 @@ Gömülü sing-box motoruyla çalışan, şu anda WireGuard, ByeDPI ve Zapret pr
 
 [Build.md](Build.md) (English)
 
+![OpenPrism bağlantı ekranı](docs/images/main-menu.png)
+
 ## Teşekkürler
 
 Kodları için teşekkürler: [sing-box](https://github.com/SagerNet/sing-box), [sing-tun](https://github.com/SagerNet/sing-tun), [Zapret](https://github.com/bol-van/zapret), [WinDivert](https://github.com/basil00/WinDivert), [ByeDPI](https://github.com/hufrea/byedpi), [GoodCheckGoGo](https://github.com/Storik4pro/GoodCheckGoGo).

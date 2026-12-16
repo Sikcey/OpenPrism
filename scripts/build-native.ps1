@@ -55,7 +55,7 @@ try {
     Copy-Item -Path 'dependencies/notices/*' -Destination (Join-Path $output 'dependencies/notices') -Force
     Copy-Item -LiteralPath 'src/OpenPrism.Core/StrategySources.md' -Destination (Join-Path $output 'src/OpenPrism.Core/StrategySources.md') -Force
     $files = @(Get-ChildItem -LiteralPath $output -File -Recurse | Where-Object { $_.Name -notin @('package-manifest.json','package-manifest.p7s') } | ForEach-Object { @{path=$_.FullName.Substring($output.Length+1).Replace('\','/'); sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash; size=$_.Length} })
-    @{product='OpenPrism'; version='0.3.0'; signed=$false; files=$files} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'package-manifest.json') -Encoding UTF8
+    @{product='OpenPrism'; version='0.3.0-preview.3'; signed=$false; files=$files} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'package-manifest.json') -Encoding UTF8
     if (-not $CertificateThumbprint) {
         $bundle = Join-Path (Split-Path -Parent $output) 'OpenPrism-Installer.exe'
         & (Join-Path $PSScriptRoot 'build-installer-bundle.ps1') -PackageDirectory $output -OutputFile $bundle
